@@ -1,0 +1,4 @@
+infra/.env
+target/
+logs/
+tam_abo_*.sql
