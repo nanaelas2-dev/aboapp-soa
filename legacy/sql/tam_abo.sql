@@ -14,12 +14,11 @@
 DROP DATABASE IF EXISTS tam_abo;
 CREATE DATABASE tam_abo CHARACTER SET utf8 COLLATE utf8_general_ci;
 
-CREATE USER IF NOT EXISTS 'abo_app'@'localhost' IDENTIFIED WITH mysql_native_password BY 'TamAbo#2012';
-CREATE USER IF NOT EXISTS 'abo_app'@'%' IDENTIFIED WITH mysql_native_password BY 'TamAbo#2012';
+CREATE USER IF NOT EXISTS 'abo_app'@'localhost' IDENTIFIED BY 'TamAbo#2012';
+CREATE USER IF NOT EXISTS 'abo_app'@'%' IDENTIFIED BY 'TamAbo#2012';
 GRANT ALL PRIVILEGES ON tam_abo.* TO 'abo_app'@'localhost';
 GRANT ALL PRIVILEGES ON tam_abo.* TO 'abo_app'@'%';
 FLUSH PRIVILEGES;
-
 USE tam_abo;
 SET NAMES utf8;
 

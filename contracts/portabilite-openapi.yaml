@@ -1,0 +1,267 @@
+openapi: 3.0.3
+info:
+  title: Télécom Atlas - API Portabilité entrante
+  version: 1.0.0
+  description: >
+    Extraction REST de PortabiliteService (AboApp 4.2.0).
+    Cycle de vie : SAISIE -> ENVOYEE -> ACCEPTEE -> PORTEE ; ENVOYEE -> REFUSEE ;
+    SAISIE, ENVOYEE ou ACCEPTEE -> ANNULEE. REFUSEE, PORTEE et ANNULEE sont finaux.
+    Le passage SAISIE -> ENVOYEE est asynchrone, fait par le service.
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Passerelle (poste de dev)
+tags:
+  - name: Demandes
+security:
+  - oauth2: [porta.read]
+paths:
+  /portabilites:
+    post:
+      tags: [Demandes]
+      operationId: creerDemande
+      summary: Saisir une demande (remplace saisirDemande et demandePortabilite)
+      security:
+        - oauth2: [porta.write]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Même clé et même corps = même réponse, sans second enregistrement.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NouvelleDemande' }
+            example:
+              codeClient: C0014001
+              msisdn: '0661234567'
+              operateurDonneur: IAM
+              rio: 25E290693
+              datePortageSouhaitee: '2027-01-11'
+      responses:
+        '201':
+          description: Demande créée au statut SAISIE
+          headers:
+            Location:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Demande' }
+        '400': { $ref: '#/components/responses/Invalide' }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '409': { $ref: '#/components/responses/Conflit' }
+        '422': { $ref: '#/components/responses/RegleMetier' }
+        '503': { $ref: '#/components/responses/Indisponible' }
+    get:
+      tags: [Demandes]
+      operationId: listerDemandes
+      summary: Rechercher des demandes (remplace listerDemandesEnCours)
+      parameters:
+        - { name: statut, in: query, schema: { type: array, items: { $ref: '#/components/schemas/Statut' } } }
+        - { name: msisdn, in: query, schema: { $ref: '#/components/schemas/Msisdn' } }
+        - { name: codeClient, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200':
+          description: Page de demandes, la plus ancienne d'abord
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageDemandes' }
+        '400': { $ref: '#/components/responses/Invalide' }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '403': { $ref: '#/components/responses/Interdit' }
+  /portabilites/{reference}:
+    parameters:
+      - { $ref: '#/components/parameters/Reference' }
+    get:
+      tags: [Demandes]
+      operationId: consulterDemande
+      summary: Consulter une demande et son historique
+      responses:
+        '200':
+          description: Demande
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Demande' }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '404': { $ref: '#/components/responses/Introuvable' }
+  /portabilites/{reference}/annulation:
+    parameters:
+      - { $ref: '#/components/parameters/Reference' }
+    post:
+      tags: [Demandes]
+      operationId: annulerDemande
+      summary: Annuler une demande non terminée
+      security:
+        - oauth2: [porta.write]
+      responses:
+        '200':
+          description: Demande annulée
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Demande' }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '404': { $ref: '#/components/responses/Introuvable' }
+        '409': { $ref: '#/components/responses/Conflit' }
+  /portabilites/{reference}/decision:
+    parameters:
+      - { $ref: '#/components/parameters/Reference' }
+    post:
+      tags: [Demandes]
+      operationId: enregistrerDecision
+      summary: Réponse de l'opérateur donneur (ENVOYEE vers ACCEPTEE ou REFUSEE)
+      security:
+        - oauth2: [porta.decision]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Decision' }
+      responses:
+        '200':
+          description: Décision enregistrée
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Demande' }
+        '400': { $ref: '#/components/responses/Invalide' }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '404': { $ref: '#/components/responses/Introuvable' }
+        '409': { $ref: '#/components/responses/Conflit' }
+        '422': { $ref: '#/components/responses/RegleMetier' }
+  /portabilites/{reference}/portage:
+    parameters:
+      - { $ref: '#/components/parameters/Reference' }
+    post:
+      tags: [Demandes]
+      operationId: confirmerPortage
+      summary: Confirmer le portage (ACCEPTEE vers PORTEE)
+      security:
+        - oauth2: [porta.decision]
+      responses:
+        '200':
+          description: Numéro porté
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Demande' }
+        '401': { $ref: '#/components/responses/NonAuthentifie' }
+        '403': { $ref: '#/components/responses/Interdit' }
+        '404': { $ref: '#/components/responses/Introuvable' }
+        '409': { $ref: '#/components/responses/Conflit' }
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: http://localhost:8180/realms/tam/protocol/openid-connect/token
+          scopes:
+            porta.read: Consulter les demandes
+            porta.write: Saisir et annuler
+            porta.decision: Enregistrer la réponse opérateur et le portage
+  parameters:
+    Reference:
+      name: reference
+      in: path
+      required: true
+      schema: { type: string, pattern: '^PRT[0-9]{9}$' }
+  schemas:
+    Statut:
+      type: string
+      enum: [SAISIE, ENVOYEE, ACCEPTEE, REFUSEE, PORTEE, ANNULEE]
+    Operateur:
+      type: string
+      enum: [IAM, MDI, WAN]
+    Msisdn:
+      type: string
+      pattern: '^0[67][0-9]{8}$'
+    NouvelleDemande:
+      type: object
+      additionalProperties: false
+      required: [codeClient, msisdn, operateurDonneur, rio]
+      properties:
+        codeClient: { type: string, maxLength: 12 }
+        msisdn: { $ref: '#/components/schemas/Msisdn' }
+        operateurDonneur: { $ref: '#/components/schemas/Operateur' }
+        rio: { type: string, pattern: '^[0-9A-Z]{9,12}$' }
+        datePortageSouhaitee:
+          type: string
+          format: date
+          description: Ramenée à la date minimale (porta.delai.jours, 3) si absente ou trop proche.
+        codeBoutique: { type: string }
+        commentaire: { type: string, maxLength: 250 }
+    Demande:
+      type: object
+      required: [reference, codeClient, msisdn, operateurDonneur, statut, dateDemande]
+      properties:
+        reference: { type: string }
+        codeClient: { type: string }
+        msisdn: { $ref: '#/components/schemas/Msisdn' }
+        operateurDonneur: { $ref: '#/components/schemas/Operateur' }
+        statut: { $ref: '#/components/schemas/Statut' }
+        dateDemande: { type: string, format: date }
+        datePortage: { type: string, format: date, nullable: true }
+        motifRefus: { type: string, nullable: true }
+        commentaire: { type: string, nullable: true }
+        saisiPar: { type: string, nullable: true }
+        historique:
+          type: array
+          items:
+            type: object
+            required: [statut, horodatage]
+            properties:
+              statut: { $ref: '#/components/schemas/Statut' }
+              horodatage: { type: string, format: date-time }
+    PageDemandes:
+      type: object
+      required: [contenu, page, size, total]
+      properties:
+        contenu: { type: array, items: { $ref: '#/components/schemas/Demande' } }
+        page: { type: integer }
+        size: { type: integer }
+        total: { type: integer }
+    Decision:
+      type: object
+      additionalProperties: false
+      required: [resultat]
+      properties:
+        resultat: { type: string, enum: [ACCEPTEE, REFUSEE] }
+        motif:
+          type: string
+          maxLength: 150
+          description: Obligatoire si REFUSEE (sinon 422).
+    Probleme:
+      type: object
+      description: Format RFC 9457
+      required: [type, title, status]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+  responses:
+    Invalide:
+      description: Requête mal formée
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } }
+    NonAuthentifie:
+      description: Jeton absent ou invalide
+    Interdit:
+      description: Scope insuffisant
+    Introuvable:
+      description: Demande inconnue
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } }
+    Conflit:
+      description: Demande déjà en cours, clé d'idempotence réutilisée ou transition interdite
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } }
+    RegleMetier:
+      description: Client inconnu, numéro déjà chez Télécom Atlas ou motif de refus absent
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } }
+    Indisponible:
+      description: Legacy injoignable, impossible de vérifier le client ou le numéro
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Probleme' } } }
