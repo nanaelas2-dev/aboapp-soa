@@ -42,6 +42,8 @@ public class DemandeService {
         d.setDatePortage(portage == null ? null : portage.toLocalDate());
         d.setMotifRefus(rs.getString("motif_refus"));
         d.setCommentaire(rs.getString("commentaire"));
+        d.setRio(rs.getString("rio"));
+        d.setSaisiPar(rs.getString("saisi_par"));
         return d;
     };
 

@@ -42,7 +42,7 @@ public class SecurityConfig {
                 .csrf(c -> c.disable()) // API sans session ni cookie
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers("/actuator/health/**", "/error").permitAll()
+                        .requestMatchers("/actuator/health/**", "/actuator/prometheus", "/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/portabilites/*/decision", "/portabilites/*/portage").access(decision)
                         .requestMatchers(HttpMethod.POST, "/portabilites", "/portabilites/*/annulation").hasAuthority("SCOPE_porta.write")
                         .requestMatchers(HttpMethod.GET, "/portabilites", "/portabilites/*").hasAuthority("SCOPE_porta.read")

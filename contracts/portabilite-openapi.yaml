@@ -209,6 +209,7 @@ components:
         motifRefus: { type: string, nullable: true }
         commentaire: { type: string, nullable: true }
         saisiPar: { type: string, nullable: true }
+        rio: { type: string }
         historique:
           type: array
           items:

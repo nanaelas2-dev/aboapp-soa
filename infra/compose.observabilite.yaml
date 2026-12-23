@@ -1,0 +1,37 @@
+x-agent: &agent
+  JAVA_TOOL_OPTIONS: -javaagent:/otel/agent.jar
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  OTEL_METRICS_EXPORTER: none
+  OTEL_LOGS_EXPORTER: none
+
+services:
+  gateway:
+    environment:
+      <<: *agent
+      OTEL_SERVICE_NAME: gateway
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+    volumes: ["./otel/agent.jar:/otel/agent.jar:ro"]
+
+  portabilite:
+    environment:
+      <<: *agent
+      OTEL_SERVICE_NAME: portabilite
+      LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,prometheus
+    volumes: ["./otel/agent.jar:/otel/agent.jar:ro"]
+
+  legacy:
+    environment:
+      <<: *agent
+      OTEL_SERVICE_NAME: legacy
+    volumes: ["./otel/agent.jar:/otel/agent.jar:ro"]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    ports: ["16686:16686"]
+
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]

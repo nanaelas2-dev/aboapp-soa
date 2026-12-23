@@ -4,6 +4,7 @@
  */
 package ma.telecomatlas.abo.soap;
 
+import ma.telecomatlas.abo.portabilite.PortabiliteClient;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -19,14 +20,12 @@ import ma.telecomatlas.abo.dao.ClientDao;
 import ma.telecomatlas.abo.dao.ConsoDao;
 import ma.telecomatlas.abo.dao.FactureDAO;
 import ma.telecomatlas.abo.dao.OffreDao;
-import ma.telecomatlas.abo.dao.PortabiliteDao;
 import ma.telecomatlas.abo.dao.SimDAO;
 import ma.telecomatlas.abo.domaine.Abonnement;
 import ma.telecomatlas.abo.domaine.Boutique;
 import ma.telecomatlas.abo.domaine.CarteSim;
 import ma.telecomatlas.abo.domaine.Client;
 import ma.telecomatlas.abo.domaine.Consommation;
-import ma.telecomatlas.abo.domaine.DemandePortabilite;
 import ma.telecomatlas.abo.domaine.Facture;
 import ma.telecomatlas.abo.domaine.LigneFacture;
 import ma.telecomatlas.abo.domaine.Offre;
@@ -70,7 +69,6 @@ public class AbonnementService {
 	private FactureDAO factureDao;
 	private ConsoDao consoDao;
 	private BoutiqueDao boutiqueDao;
-	private PortabiliteDao portabiliteDao;
 	private SouscriptionHelper souscriptionHelper;
 	private NumeroteurHelper numeroteur;
 	private FacturationManager facturationManager;
@@ -356,8 +354,12 @@ public class AbonnementService {
 		if (d == null) {
 			d = new Date();
 		}
-		if (portabiliteDao.enCoursPourNumero(a.getMsisdn())) {
-			return Reponse.ko("portabilite en cours sur ce numero");
+		try {
+			if (PortabiliteClient.enCours(a.getMsisdn())) {
+				return Reponse.ko("portabilite en cours sur ce numero");
+			}
+		} catch (PortabiliteClient.Erreur e) {
+			return Reponse.ko(e.getMessage()); // dans le doute, on ne resilie pas
 		}
 		abonnementDao.resilier(a.getIdAbonnement(), d, motif);
 		simDao.changerStatut(a.getIdSim(), "RESILIEE");
@@ -569,26 +571,21 @@ public class AbonnementService {
 		if (!MsisdnUtil.estMobile(num)) {
 			return Reponse.ko("numero invalide");
 		}
-		if (portabiliteDao.enCoursPourNumero(num)) {
-			return Reponse.ko("demande deja en cours pour " + num);
-		}
 		if (rio == null || rio.trim().length() < 9) {
 			return Reponse.ko("RIO invalide");
 		}
-		DemandePortabilite d = new DemandePortabilite();
-		d.setRefDemande(numeroteur.refPortabilite());
-		d.setMsisdn(num);
-		d.setOperateurDonneur(operateur);
-		d.setCodeRio(rio.toUpperCase());
-		d.setIdClient(c.getIdClient());
-		d.setDateDemande(new Date());
-		d.setDatePortage(DateUtil.ajouterJours(new Date(), ConfigUtil.getInt("porta.delai.jours", 3)));
-		d.setStatut("SAISIE");
 		Boutique b = codeBoutique == null ? null : boutiqueDao.trouverParCode(codeBoutique);
-		d.setIdBoutique(b == null ? c.getIdBoutique() : b.getIdBoutique());
-		d.setSaisiPar("boutique " + (b == null ? "?" : b.getCodeBoutique()));
-		portabiliteDao.inserer(d);
-		return Reponse.ok(d.getRefDemande());
+		java.util.Map<String, Object> d = new java.util.HashMap<String, Object>();
+		d.put("codeClient", c.getCodeClient());
+		d.put("msisdn", num);
+		d.put("operateurDonneur", operateur == null ? null : operateur.toUpperCase());
+		d.put("rio", rio.trim().toUpperCase());
+		d.put("codeBoutique", b == null ? null : b.getCodeBoutique());
+		try {
+			return Reponse.ok(PortabiliteClient.creer(d));
+		} catch (PortabiliteClient.Erreur e) {
+			return Reponse.ko(e.getMessage());
+		}
 	}
 
 	@WebMethod
@@ -713,10 +710,6 @@ public class AbonnementService {
 		this.boutiqueDao = boutiqueDao;
 	}
 
-	@WebMethod(exclude = true)
-	public void setPortabiliteDao(PortabiliteDao portabiliteDao) {
-		this.portabiliteDao = portabiliteDao;
-	}
 
 	@WebMethod(exclude = true)
 	public void setSouscriptionHelper(SouscriptionHelper souscriptionHelper) {

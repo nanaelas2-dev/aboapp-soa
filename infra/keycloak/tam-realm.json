@@ -152,6 +152,32 @@
           }
         }
       ]
+    },
+    {
+      "clientId": "legacy-app",
+      "secret": "${LEGACY_SECRET}",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": [
+        "porta.read",
+        "porta.write",
+        "porta.decision"
+      ],
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
     }
   ],
   "users": [
@@ -185,6 +211,14 @@
       "enabled": true,
       "realmRoles": [
         "operateur"
+      ]
+    },
+    {
+      "username": "service-account-legacy-app",
+      "serviceAccountClientId": "legacy-app",
+      "enabled": true,
+      "realmRoles": [
+        "backoffice"
       ]
     }
   ]
