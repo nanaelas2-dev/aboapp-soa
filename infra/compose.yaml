@@ -1,0 +1,72 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      PORTA_DB_PASSWORD: ${PORTA_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      retries: 30
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["5672:5672", "15672:15672"]
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-guest}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  operateur:
+    image: wiremock/wiremock:3.9.1
+    ports: ["8083:8080"]
+    volumes:
+      - ./operateur/mappings:/home/wiremock/mappings
+
+  legacy:
+    build: ../legacy
+    ports: ["8081:8080"]
+    environment:
+      CATALINA_OPTS: >-
+        -Djdbc.url='jdbc:mysql://mysql:3306/tam_abo?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8'
+        -Djdbc.password='${ABO_DB_PASSWORD}'
+    volumes:
+      - echanges:/usr/local/tomcat/echanges
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  portabilite:
+    build:
+      context: ..
+      dockerfile: services/portabilite/Dockerfile
+    ports: ["8082:8080"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/tam_porta?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: porta_app
+      SPRING_DATASOURCE_PASSWORD: ${PORTA_DB_PASSWORD}
+      LEGACY_SOAP_URL: http://legacy:8080/abo/services/AbonnementService
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: ${RABBITMQ_USER:-guest}
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASS:-guest}
+      OPERATEUR_URL: http://operateur:8080
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      operateur:
+        condition: service_started
+
+volumes:
+  db:
+  echanges:

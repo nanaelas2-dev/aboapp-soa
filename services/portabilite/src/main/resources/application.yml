@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/tam_porta}
+    username: ${SPRING_DATASOURCE_USERNAME:porta_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  rabbitmq:
+    publisher-confirm-type: simple
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 2s
+porta:
+  delai-jours: 3
+  relance:
+    delai-secondes: 60
+    max-envois: 3
+operateur:
+  url: ${OPERATEUR_URL:http://localhost:8089}
+legacy:
+  soap-url: ${LEGACY_SOAP_URL:http://localhost:8081/abo/services/AbonnementService}
