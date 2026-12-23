@@ -1,0 +1,4 @@
+{
+  "request": { "method": "POST", "url": "/demandes" },
+  "response": { "status": 202 }
+}
