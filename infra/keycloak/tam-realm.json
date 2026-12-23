@@ -1,0 +1,191 @@
+{
+  "realm": "tam",
+  "enabled": true,
+  "accessTokenLifespan": 1800,
+  "roles": {
+    "realm": [
+      {
+        "name": "conseiller"
+      },
+      {
+        "name": "backoffice"
+      },
+      {
+        "name": "client"
+      },
+      {
+        "name": "operateur"
+      }
+    ]
+  },
+  "clientScopes": [
+    {
+      "name": "porta.read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true"
+      }
+    },
+    {
+      "name": "porta.write",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true"
+      }
+    },
+    {
+      "name": "porta.decision",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true"
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "conseiller-app",
+      "secret": "${CONSEILLER_SECRET}",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": [
+        "porta.read",
+        "porta.write"
+      ],
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "backoffice-app",
+      "secret": "${BACKOFFICE_SECRET}",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": [
+        "porta.read",
+        "porta.write",
+        "porta.decision"
+      ],
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "selfcare-app",
+      "secret": "${SELFCARE_SECRET}",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": [
+        "porta.read",
+        "porta.write"
+      ],
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "code_client",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-hardcoded-claim-mapper",
+          "config": {
+            "claim.name": "code_client",
+            "claim.value": "C0010037",
+            "jsonType.label": "String",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "operateur-app",
+      "secret": "${OPERATEUR_SECRET}",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "defaultClientScopes": [
+        "porta.decision"
+      ],
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-conseiller-app",
+      "serviceAccountClientId": "conseiller-app",
+      "enabled": true,
+      "realmRoles": [
+        "conseiller"
+      ]
+    },
+    {
+      "username": "service-account-backoffice-app",
+      "serviceAccountClientId": "backoffice-app",
+      "enabled": true,
+      "realmRoles": [
+        "backoffice"
+      ]
+    },
+    {
+      "username": "service-account-selfcare-app",
+      "serviceAccountClientId": "selfcare-app",
+      "enabled": true,
+      "realmRoles": [
+        "client"
+      ]
+    },
+    {
+      "username": "service-account-operateur-app",
+      "serviceAccountClientId": "operateur-app",
+      "enabled": true,
+      "realmRoles": [
+        "operateur"
+      ]
+    }
+  ]
+}
