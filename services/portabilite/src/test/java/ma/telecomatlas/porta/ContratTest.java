@@ -39,13 +39,28 @@ class ContratTest {
 
     private static final String BASE = "/api/v1";
     private static final String REF = "PRT900000001";
+///////////////////////////////////////////////////////
+private static String resolveOpenApiSpecUrl() {
+    for (String candidate : new String[]{
+            "contracts/portabilite-openapi.yaml",
+            "../../contracts/portabilite-openapi.yaml",
+            "services/portabilite/contracts/portabilite-openapi.yaml"
+    }) {
+        java.nio.file.Path p = java.nio.file.Path.of(candidate);
+        if (java.nio.file.Files.exists(p)) {
+            return p.toAbsolutePath().normalize().toUri().toString();
+        }
+    }
+    throw new IllegalStateException("portabilite-openapi.yaml introuvable");
+}
 
-    private final ResultMatcher conforme = openApi().isValid(OpenApiInteractionValidator
-            .createForSpecificationUrl("../../contracts/portabilite-openapi.yaml")
-            .withLevelResolver(LevelResolver.create()
-                    .withLevel("validation.request", ValidationReport.Level.IGNORE).build())
-            .build());
+private final ResultMatcher conforme = openApi().isValid(OpenApiInteractionValidator
+        .createForSpecificationUrl(resolveOpenApiSpecUrl())
+        .withLevelResolver(LevelResolver.create()
+                .withLevel("validation.request", ValidationReport.Level.IGNORE).build())
+        .build());
 
+/////////////////////////////////////////////////////////////
     private static RequestPostProcessor avec(String scope) {
         return jwt().authorities(new SimpleGrantedAuthority("SCOPE_" + scope));
     }
