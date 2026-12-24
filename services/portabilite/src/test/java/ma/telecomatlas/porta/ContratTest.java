@@ -40,6 +40,9 @@ class ContratTest {
     private static final String BASE = "/api/v1";
     private static final String REF = "PRT900000001";
 ///////////////////////////////////////////////////////
+/// 
+/// 
+/// 
 private static String resolveOpenApiSpecUrl() {
     for (String candidate : new String[]{
             "contracts/portabilite-openapi.yaml",
