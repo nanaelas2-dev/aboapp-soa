@@ -18,7 +18,12 @@
 			+ "left join SIM s on s.ID_SIM = a.ID_SIM where a.ID_CLIENT = ? order by a.DATE_DEBUT", id);
 		List<Map<String, Object>> facts = jt.queryForList("select f.*, a.MSISDN from FACTURE f left join ABONNEMENT a on a.ID_ABONNEMENT = f.ID_ABONNEMENT "
 			+ "where f.ID_CLIENT = ? order by f.MOIS desc, f.NUM_FACTURE limit 36", id);
-		List<Map<String, Object>> portas = jt.queryForList("select * from DEMANDE_PORTABILITE where ID_CLIENT = ? order by DATE_DEMANDE desc", id);
+		List<Map<String, Object>> portas = new ArrayList<Map<String, Object>>();
+		try {
+			portas = ma.telecomatlas.abo.portabilite.PortabiliteClient.lignesFiche(c.getCodeClient());
+		} catch (ma.telecomatlas.abo.portabilite.PortabiliteClient.Erreur e) {
+%><p class="erreur">Portabilit&eacute; : service indisponible</p><%
+		}
 		double impaye = 0;
 		for (int i = 0; i < facts.size(); i++) {
 			Object st = facts.get(i).get("STATUT");

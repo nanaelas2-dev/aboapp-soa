@@ -38,6 +38,9 @@ services:
       BACKOFFICE_SECRET: ${BACKOFFICE_SECRET}
       SELFCARE_SECRET: ${SELFCARE_SECRET}
       OPERATEUR_SECRET: ${OPERATEUR_SECRET}
+      LEGACY_SECRET: ${LEGACY_SECRET}
+      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     volumes:
       - ./keycloak:/opt/keycloak/data/import
     ports: ["8180:8080"]
@@ -48,6 +51,7 @@ services:
       CATALINA_OPTS: >-
         -Djdbc.url='jdbc:mysql://mysql:3306/tam_abo?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=UTF-8'
         -Djdbc.password='${ABO_DB_PASSWORD}'
+        -Dporta.client.secret='${LEGACY_SECRET}'
     volumes:
       - echanges:/usr/local/tomcat/echanges
     depends_on:

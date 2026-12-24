@@ -2,7 +2,9 @@ package ma.telecomatlas.abo.soap;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.jws.WebMethod;
 import javax.jws.WebParam;
@@ -10,18 +12,16 @@ import javax.jws.WebService;
 
 import ma.telecomatlas.abo.dao.AbonnementDao;
 import ma.telecomatlas.abo.dao.ClientDao;
-import ma.telecomatlas.abo.dao.PortabiliteDao;
 import ma.telecomatlas.abo.domaine.Abonnement;
 import ma.telecomatlas.abo.domaine.Client;
-import ma.telecomatlas.abo.domaine.DemandePortabilite;
-import ma.telecomatlas.abo.metier.NumeroteurHelper;
 import ma.telecomatlas.abo.outils.ConfigUtil;
 import ma.telecomatlas.abo.outils.DateUtil;
 import ma.telecomatlas.abo.outils.MsisdnUtil;
+import ma.telecomatlas.abo.portabilite.PortabiliteClient;
 import ma.telecomatlas.abo.soap.types.DemandePortaInfo;
 import ma.telecomatlas.abo.soap.types.Reponse;
 
-import org.apache.log4j.Logger;
+import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * Portabilite entrante. Les demandes sont saisies en boutique puis transmises a la main
@@ -32,14 +32,8 @@ import org.apache.log4j.Logger;
 @WebService(serviceName = "PortabiliteService", targetNamespace = "http://abo.telecomatlas.ma/")
 public class PortabiliteService {
 
-    private static final Logger LOG = Logger.getLogger(PortabiliteService.class);
-
-    private static final String[] STATUTS = { "SAISIE", "ENVOYEE", "ACCEPTEE", "REFUSEE", "PORTEE", "ANNULEE" };
-
-    private PortabiliteDao portabiliteDao;
     private ClientDao clientDao;
     private AbonnementDao abonnementDao;
-    private NumeroteurHelper numeroteur;
 
     @WebMethod
     public Reponse saisirDemande(@WebParam(name = "demande") DemandePortaInfo info) {
@@ -64,84 +58,60 @@ public class PortabiliteService {
         if (info.getOperateur() == null || ops.indexOf(info.getOperateur().toUpperCase()) < 0) {
             return Reponse.ko("operateur donneur inconnu (" + ops + ")");
         }
-        if (portabiliteDao.enCoursPourNumero(num)) {
-            return Reponse.ko("une demande est deja en cours pour " + num);
-        }
-        Abonnement existant = abonnementDao.trouverParMsisdn(num);
-        if (existant != null) {
-            return Reponse.ko("numero deja chez Telecom Atlas (contrat " + existant.getNumContrat() + ")");
-        }
         if (info.getRio() == null || info.getRio().trim().length() < 9) {
             return Reponse.ko("RIO invalide");
         }
-        DemandePortabilite d = new DemandePortabilite();
-        d.setRefDemande(numeroteur.refPortabilite());
-        d.setMsisdn(num);
-        d.setOperateurDonneur(info.getOperateur().toUpperCase());
-        d.setCodeRio(info.getRio().trim().toUpperCase());
-        d.setIdClient(c.getIdClient());
-        d.setDateDemande(new Date());
         Date souhaitee = DateUtil.lireFr(info.getDatePortageSouhaitee());
-        Date mini = DateUtil.ajouterJours(new Date(), ConfigUtil.getInt("porta.delai.jours", 3));
-        if (souhaitee == null || souhaitee.before(mini)) {
-            souhaitee = mini;
+        Map<String, Object> d = new HashMap<String, Object>();
+        d.put("codeClient", c.getCodeClient());
+        d.put("msisdn", num);
+        d.put("operateurDonneur", info.getOperateur().toUpperCase());
+        d.put("rio", info.getRio().trim().toUpperCase());
+        d.put("datePortageSouhaitee", souhaitee == null ? null : DateUtil.versSql(souhaitee));
+        d.put("commentaire", info.getCommentaire());
+        try {
+            return Reponse.ok(PortabiliteClient.creer(d));
+        } catch (PortabiliteClient.Erreur e) {
+            return Reponse.ko(e.getMessage());
         }
-        d.setDatePortage(souhaitee);
-        d.setStatut("SAISIE");
-        d.setSaisiPar(info.getSaisiPar());
-        d.setIdBoutique(c.getIdBoutique());
-        d.setCommentaire(info.getCommentaire());
-        portabiliteDao.inserer(d);
-        LOG.info("portabilite " + d.getRefDemande() + " " + num + " depuis " + d.getOperateurDonneur());
-        return Reponse.ok(d.getRefDemande());
     }
 
     @WebMethod
     public DemandePortaInfo consulterDemande(@WebParam(name = "reference") String reference) {
-        DemandePortabilite d = portabiliteDao.trouver(reference);
-        if (d == null) {
-            return null;
-        }
-        return versInfo(d);
+        JsonNode d = PortabiliteClient.trouver(reference);
+        return d == null ? null : versInfo(d);
     }
 
     @WebMethod
     public List<DemandePortaInfo> listerDemandesEnCours() {
         List<DemandePortaInfo> res = new ArrayList<DemandePortaInfo>();
-        List<DemandePortabilite> l = portabiliteDao.listerEnCours();
-        for (int i = 0; i < l.size(); i++) {
-            res.add(versInfo(l.get(i)));
+        for (JsonNode d : PortabiliteClient.listerEnCours()) {
+            res.add(versInfo(d));
         }
         return res;
     }
 
     /**
      * Mise a jour par le back-office apres reponse de l'operateur donneur.
+     * Les transitions sont controlees par le service portabilite.
      */
     @WebMethod
     public Reponse changerStatut(@WebParam(name = "reference") String reference, @WebParam(name = "statut") String statut,
             @WebParam(name = "motif") String motif) {
-        boolean connu = false;
-        for (int i = 0; i < STATUTS.length; i++) {
-            if (STATUTS[i].equals(statut)) {
-                connu = true;
+        try {
+            if ("ACCEPTEE".equals(statut) || "REFUSEE".equals(statut)) {
+                PortabiliteClient.decider(reference, statut, motif);
+            } else if ("PORTEE".equals(statut)) {
+                PortabiliteClient.porter(reference);
+            } else if ("ANNULEE".equals(statut)) {
+                PortabiliteClient.annuler(reference);
+            } else {
+                return Reponse.ko("statut non modifiable a la main : " + statut);
             }
+            return Reponse.ok(reference);
+        } catch (PortabiliteClient.Erreur e) {
+            return Reponse.ko(e.getMessage());
         }
-        if (!connu) {
-            return Reponse.ko("statut inconnu " + statut);
-        }
-        DemandePortabilite d = portabiliteDao.trouver(reference);
-        if (d == null) {
-            return Reponse.ko("demande inconnue");
-        }
-        if ("PORTEE".equals(d.getStatut()) || "ANNULEE".equals(d.getStatut())) {
-            return Reponse.ko("demande terminee (" + d.getStatut() + ")");
-        }
-        if ("REFUSEE".equals(statut) && (motif == null || motif.length() == 0)) {
-            return Reponse.ko("motif obligatoire pour un refus");
-        }
-        portabiliteDao.changerStatut(reference, statut, motif);
-        return Reponse.ok(reference);
     }
 
     @WebMethod
@@ -149,29 +119,24 @@ public class PortabiliteService {
         return changerStatut(reference, "ANNULEE", "annulation client");
     }
 
-    private DemandePortaInfo versInfo(DemandePortabilite d) {
+    private DemandePortaInfo versInfo(JsonNode d) {
         DemandePortaInfo i = new DemandePortaInfo();
-        i.setReference(d.getRefDemande());
-        i.setMsisdn(d.getMsisdn());
-        i.setOperateur(d.getOperateurDonneur());
-        i.setRio(d.getCodeRio());
-        Client c = clientDao.trouver(d.getIdClient());
+        i.setReference(PortabiliteClient.texte(d, "reference"));
+        i.setMsisdn(PortabiliteClient.texte(d, "msisdn"));
+        i.setOperateur(PortabiliteClient.texte(d, "operateurDonneur"));
+        i.setRio(PortabiliteClient.texte(d, "rio"));
+        Client c = clientDao.trouverParCode(PortabiliteClient.texte(d, "codeClient"));
         if (c != null) {
             i.setCodeClient(c.getCodeClient());
             i.setCin(c.getCin());
         }
-        i.setDateDemande(DateUtil.versFr(d.getDateDemande()));
-        i.setDatePortageSouhaitee(DateUtil.versFr(d.getDatePortage()));
-        i.setStatut(d.getStatut());
-        i.setMotifRefus(d.getMotifRefus());
-        i.setCommentaire(d.getCommentaire());
-        i.setSaisiPar(d.getSaisiPar());
+        i.setDateDemande(DateUtil.versFr(DateUtil.lireFr(PortabiliteClient.texte(d, "dateDemande"))));
+        i.setDatePortageSouhaitee(DateUtil.versFr(DateUtil.lireFr(PortabiliteClient.texte(d, "datePortage"))));
+        i.setStatut(PortabiliteClient.texte(d, "statut"));
+        i.setMotifRefus(PortabiliteClient.texte(d, "motifRefus"));
+        i.setCommentaire(PortabiliteClient.texte(d, "commentaire"));
+        i.setSaisiPar(PortabiliteClient.texte(d, "saisiPar"));
         return i;
-    }
-
-    @WebMethod(exclude = true)
-    public void setPortabiliteDao(PortabiliteDao portabiliteDao) {
-        this.portabiliteDao = portabiliteDao;
     }
 
     @WebMethod(exclude = true)
@@ -182,10 +147,5 @@ public class PortabiliteService {
     @WebMethod(exclude = true)
     public void setAbonnementDao(AbonnementDao abonnementDao) {
         this.abonnementDao = abonnementDao;
-    }
-
-    @WebMethod(exclude = true)
-    public void setNumeroteur(NumeroteurHelper numeroteur) {
-        this.numeroteur = numeroteur;
     }
 }
