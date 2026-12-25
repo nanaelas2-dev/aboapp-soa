@@ -81,6 +81,9 @@ services:
 
   gateway:
     build: ../gateway
+    environment:
+      JWT_ISSUER_URI: http://localhost:8180/realms/tam
+      JWT_JWK_SET_URI: http://keycloak:8080/realms/tam/protocol/openid-connect/certs
     ports: ["8080:8080"]
     depends_on:
       - keycloak

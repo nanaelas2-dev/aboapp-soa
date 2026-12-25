@@ -39,6 +39,27 @@
       "attributes": {
         "include.in.token.scope": "true"
       }
+    },
+    {
+      "name": "abo.read",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true"
+      }
+    },
+    {
+      "name": "abo.write",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true"
+      }
+    },
+    {
+      "name": "abo.admin",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true"
+      }
     }
   ],
   "clients": [
@@ -51,7 +72,9 @@
       "directAccessGrantsEnabled": false,
       "defaultClientScopes": [
         "porta.read",
-        "porta.write"
+        "porta.write",
+        "abo.read",
+        "abo.write"
       ],
       "protocolMappers": [
         {
@@ -77,7 +100,10 @@
       "defaultClientScopes": [
         "porta.read",
         "porta.write",
-        "porta.decision"
+        "porta.decision",
+        "abo.read",
+        "abo.write",
+        "abo.admin"
       ],
       "protocolMappers": [
         {
@@ -102,7 +128,9 @@
       "directAccessGrantsEnabled": false,
       "defaultClientScopes": [
         "porta.read",
-        "porta.write"
+        "porta.write",
+        "abo.read",
+        "abo.write"
       ],
       "protocolMappers": [
         {
