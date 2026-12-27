@@ -30,6 +30,13 @@ Le WSDL (`GET ...?wsdl`) demande un jeton valide, quel que soit son scope.
 
 Mêmes scopes que l'API REST : `porta.read` (consulterDemande, listerDemandesEnCours), `porta.write` (saisirDemande, annulerDemande), et `porta.decision` avec rôle backoffice ou operateur (changerStatut).
 
+## Contrat SOAP conservé
+
+Les deux WSDL du legacy sont conservés tels quels dans `contracts/` (`AbonnementService.wsdl`, `PortabiliteService.wsdl`).
+Le test `SoapContratTest` vérifie que chaque opération de ces WSDL a un droit dans `SoapOperations`, et inversement : une opération
+ajoutée au legacy sans droit serait refusée par défaut, et le test le signale. Pour régénérer un WSDL, appeler l'adresse
+`...?wsdl` avec un jeton (voir plus bas) et enregistrer la réponse dans `contracts/`.
+
 ## Clients Keycloak (realm `tam`)
 
 | Client | Rôle | Scopes `abo.*` |
@@ -57,6 +64,9 @@ curl -i -H "Authorization: Bearer $TOKEN" http://localhost:8080/abo/services/Abo
 Dans SoapUI : générer la requête depuis le WSDL, pointer son adresse vers `http://localhost:8080/abo/services/AbonnementService`,
 et ajouter l'en-tête `Authorization: Bearer <jeton>` dans le panneau Headers.
 Avec le jeton de `conseiller-app`, `resilierAbonnement` doit répondre 403 ; avec celui de `backoffice-app`, la requête passe.
+
+Le script `infra/demo-soap.sh` déroule ces vérifications pas à pas (401, contenu du jeton, 200, 403, puis succès du back-office) :
+`cd infra && bash demo-soap.sh` (ou `GATEWAY=http://localhost:8090 bash demo-soap.sh` si la passerelle est sur un autre port).
 
 ## Limites connues
 
