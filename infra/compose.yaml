@@ -1,9 +1,12 @@
+# Commun aux trois environnements : aucun port publié ici.
 services:
   mysql:
     image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       PORTA_DB_PASSWORD: ${PORTA_DB_PASSWORD}
+      ABO_DB_PASSWORD: ${ABO_DB_PASSWORD}
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:-}
     volumes:
       - ./init:/docker-entrypoint-initdb.d
       - db:/var/lib/mysql
@@ -17,7 +20,6 @@ services:
     environment:
       RABBITMQ_DEFAULT_USER: tam
       RABBITMQ_DEFAULT_PASS: ${MQ_PASSWORD}
-    ports: ["15672:15672"]
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -30,7 +32,6 @@ services:
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.0
-    command: start-dev --import-realm
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_PASSWORD}
@@ -39,11 +40,10 @@ services:
       SELFCARE_SECRET: ${SELFCARE_SECRET}
       OPERATEUR_SECRET: ${OPERATEUR_SECRET}
       LEGACY_SECRET: ${LEGACY_SECRET}
-      KC_HOSTNAME: http://localhost:8180
+      KC_HOSTNAME: ${KC_URL}
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     volumes:
       - ./keycloak:/opt/keycloak/data/import
-    ports: ["8180:8080"]
 
   legacy:
     build: ../legacy
@@ -69,7 +69,7 @@ services:
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_USERNAME: tam
       SPRING_RABBITMQ_PASSWORD: ${MQ_PASSWORD}
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:8180/realms/tam
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: ${KC_URL}/realms/tam
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/tam/protocol/openid-connect/certs
       LEGACY_SOAP_URL: http://legacy:8080/abo/services/AbonnementService
       OPERATEUR_URL: http://operateur:8080
@@ -82,9 +82,8 @@ services:
   gateway:
     build: ../gateway
     environment:
-      JWT_ISSUER_URI: http://localhost:8180/realms/tam
+      JWT_ISSUER_URI: ${KC_URL}/realms/tam
       JWT_JWK_SET_URI: http://keycloak:8080/realms/tam/protocol/openid-connect/certs
-    ports: ["8080:8080"]
     depends_on:
       - keycloak
       - portabilite

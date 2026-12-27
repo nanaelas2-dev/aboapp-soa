@@ -2,3 +2,7 @@ infra/.env
 target/
 logs/
 tam_abo_*.sql
+# Secrets d'environnement
+infra/.env.dev
+infra/.env.recette
+infra/.env.prod
