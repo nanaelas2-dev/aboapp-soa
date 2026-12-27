@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://abo.telecomatlas.ma/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="PortabiliteService" targetNamespace="http://abo.telecomatlas.ma/">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://abo.telecomatlas.ma/" elementFormDefault="unqualified" targetNamespace="http://abo.telecomatlas.ma/" version="1.0">
+
+  <xs:element name="annulerDemande" type="tns:annulerDemande"/>
+
+  <xs:element name="annulerDemandeResponse" type="tns:annulerDemandeResponse"/>
+
+  <xs:element name="changerStatut" type="tns:changerStatut"/>
+
+  <xs:element name="changerStatutResponse" type="tns:changerStatutResponse"/>
+
+  <xs:element name="consulterDemande" type="tns:consulterDemande"/>
+
+  <xs:element name="consulterDemandeResponse" type="tns:consulterDemandeResponse"/>
+
+  <xs:element name="listerDemandesEnCours" type="tns:listerDemandesEnCours"/>
+
+  <xs:element name="listerDemandesEnCoursResponse" type="tns:listerDemandesEnCoursResponse"/>
+
+  <xs:element name="saisirDemande" type="tns:saisirDemande"/>
+
+  <xs:element name="saisirDemandeResponse" type="tns:saisirDemandeResponse"/>
+
+  <xs:complexType name="changerStatut">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="reference" type="xs:string"/>
+      <xs:element minOccurs="0" name="statut" type="xs:string"/>
+      <xs:element minOccurs="0" name="motif" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="changerStatutResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="reponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="code" type="xs:string"/>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+      <xs:element minOccurs="0" name="reference" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listerDemandesEnCours">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="listerDemandesEnCoursResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:demandePortaInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="demandePortaInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="cin" type="xs:string"/>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+      <xs:element minOccurs="0" name="commentaire" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateDemande" type="xs:string"/>
+      <xs:element minOccurs="0" name="datePortageSouhaitee" type="xs:string"/>
+      <xs:element minOccurs="0" name="motifRefus" type="xs:string"/>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+      <xs:element minOccurs="0" name="operateur" type="xs:string"/>
+      <xs:element minOccurs="0" name="reference" type="xs:string"/>
+      <xs:element minOccurs="0" name="rio" type="xs:string"/>
+      <xs:element minOccurs="0" name="saisiPar" type="xs:string"/>
+      <xs:element minOccurs="0" name="statut" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="annulerDemande">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="reference" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="annulerDemandeResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="saisirDemande">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="demande" type="tns:demandePortaInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="saisirDemandeResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consulterDemande">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="reference" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consulterDemandeResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:demandePortaInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="changerStatut">
+    <wsdl:part element="tns:changerStatut" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listerDemandesEnCoursResponse">
+    <wsdl:part element="tns:listerDemandesEnCoursResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listerDemandesEnCours">
+    <wsdl:part element="tns:listerDemandesEnCours" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="saisirDemandeResponse">
+    <wsdl:part element="tns:saisirDemandeResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="annulerDemande">
+    <wsdl:part element="tns:annulerDemande" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="saisirDemande">
+    <wsdl:part element="tns:saisirDemande" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consulterDemandeResponse">
+    <wsdl:part element="tns:consulterDemandeResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="changerStatutResponse">
+    <wsdl:part element="tns:changerStatutResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="annulerDemandeResponse">
+    <wsdl:part element="tns:annulerDemandeResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consulterDemande">
+    <wsdl:part element="tns:consulterDemande" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="PortabiliteService">
+    <wsdl:operation name="changerStatut">
+      <wsdl:input message="tns:changerStatut" name="changerStatut">
+    </wsdl:input>
+      <wsdl:output message="tns:changerStatutResponse" name="changerStatutResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listerDemandesEnCours">
+      <wsdl:input message="tns:listerDemandesEnCours" name="listerDemandesEnCours">
+    </wsdl:input>
+      <wsdl:output message="tns:listerDemandesEnCoursResponse" name="listerDemandesEnCoursResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="annulerDemande">
+      <wsdl:input message="tns:annulerDemande" name="annulerDemande">
+    </wsdl:input>
+      <wsdl:output message="tns:annulerDemandeResponse" name="annulerDemandeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="saisirDemande">
+      <wsdl:input message="tns:saisirDemande" name="saisirDemande">
+    </wsdl:input>
+      <wsdl:output message="tns:saisirDemandeResponse" name="saisirDemandeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consulterDemande">
+      <wsdl:input message="tns:consulterDemande" name="consulterDemande">
+    </wsdl:input>
+      <wsdl:output message="tns:consulterDemandeResponse" name="consulterDemandeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PortabiliteServiceSoapBinding" type="tns:PortabiliteService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="changerStatut">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="changerStatut">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="changerStatutResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listerDemandesEnCours">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="listerDemandesEnCours">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="listerDemandesEnCoursResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="annulerDemande">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="annulerDemande">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="annulerDemandeResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="saisirDemande">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="saisirDemande">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="saisirDemandeResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consulterDemande">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="consulterDemande">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consulterDemandeResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PortabiliteService">
+    <wsdl:port binding="tns:PortabiliteServiceSoapBinding" name="PortabiliteServicePort">
+      <soap:address location="http://legacy:8080/abo/services/PortabiliteService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

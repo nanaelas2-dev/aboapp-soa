@@ -1,0 +1,1116 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://abo.telecomatlas.ma/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="AbonnementService" targetNamespace="http://abo.telecomatlas.ma/">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://abo.telecomatlas.ma/" elementFormDefault="unqualified" targetNamespace="http://abo.telecomatlas.ma/" version="1.0">
+
+  <xs:element name="changerOffre" type="tns:changerOffre"/>
+
+  <xs:element name="changerOffreResponse" type="tns:changerOffreResponse"/>
+
+  <xs:element name="clientParNumero" type="tns:clientParNumero"/>
+
+  <xs:element name="clientParNumeroResponse" type="tns:clientParNumeroResponse"/>
+
+  <xs:element name="consommations" type="tns:consommations"/>
+
+  <xs:element name="consommationsResponse" type="tns:consommationsResponse"/>
+
+  <xs:element name="consulterAbonnement" type="tns:consulterAbonnement"/>
+
+  <xs:element name="consulterAbonnementResponse" type="tns:consulterAbonnementResponse"/>
+
+  <xs:element name="consulterClient" type="tns:consulterClient"/>
+
+  <xs:element name="consulterClientResponse" type="tns:consulterClientResponse"/>
+
+  <xs:element name="consulterFacture" type="tns:consulterFacture"/>
+
+  <xs:element name="consulterFactureResponse" type="tns:consulterFactureResponse"/>
+
+  <xs:element name="creerClient" type="tns:creerClient"/>
+
+  <xs:element name="creerClientResponse" type="tns:creerClientResponse"/>
+
+  <xs:element name="demandePortabilite" type="tns:demandePortabilite"/>
+
+  <xs:element name="demandePortabiliteResponse" type="tns:demandePortabiliteResponse"/>
+
+  <xs:element name="devisChangementOffre" type="tns:devisChangementOffre"/>
+
+  <xs:element name="devisChangementOffreResponse" type="tns:devisChangementOffreResponse"/>
+
+  <xs:element name="enregistrerPaiement" type="tns:enregistrerPaiement"/>
+
+  <xs:element name="enregistrerPaiementResponse" type="tns:enregistrerPaiementResponse"/>
+
+  <xs:element name="estimerFacture" type="tns:estimerFacture"/>
+
+  <xs:element name="estimerFactureResponse" type="tns:estimerFactureResponse"/>
+
+  <xs:element name="getVersion" type="tns:getVersion"/>
+
+  <xs:element name="getVersionResponse" type="tns:getVersionResponse"/>
+
+  <xs:element name="lancerFacturationMensuelle" type="tns:lancerFacturationMensuelle"/>
+
+  <xs:element name="lancerFacturationMensuelleResponse" type="tns:lancerFacturationMensuelleResponse"/>
+
+  <xs:element name="listerAbonnements" type="tns:listerAbonnements"/>
+
+  <xs:element name="listerAbonnementsResponse" type="tns:listerAbonnementsResponse"/>
+
+  <xs:element name="listerFactures" type="tns:listerFactures"/>
+
+  <xs:element name="listerFacturesResponse" type="tns:listerFacturesResponse"/>
+
+  <xs:element name="listerOffres" type="tns:listerOffres"/>
+
+  <xs:element name="listerOffresResponse" type="tns:listerOffresResponse"/>
+
+  <xs:element name="modifierCoordonnees" type="tns:modifierCoordonnees"/>
+
+  <xs:element name="modifierCoordonneesResponse" type="tns:modifierCoordonneesResponse"/>
+
+  <xs:element name="reactiverLigne" type="tns:reactiverLigne"/>
+
+  <xs:element name="reactiverLigneResponse" type="tns:reactiverLigneResponse"/>
+
+  <xs:element name="rechercherClients" type="tns:rechercherClients"/>
+
+  <xs:element name="rechercherClientsResponse" type="tns:rechercherClientsResponse"/>
+
+  <xs:element name="remplacerSim" type="tns:remplacerSim"/>
+
+  <xs:element name="remplacerSimResponse" type="tns:remplacerSimResponse"/>
+
+  <xs:element name="resilierAbonnement" type="tns:resilierAbonnement"/>
+
+  <xs:element name="resilierAbonnementResponse" type="tns:resilierAbonnementResponse"/>
+
+  <xs:element name="simulerFacture" type="tns:simulerFacture"/>
+
+  <xs:element name="simulerFactureResponse" type="tns:simulerFactureResponse"/>
+
+  <xs:element name="souscrire" type="tns:souscrire"/>
+
+  <xs:element name="souscrireResponse" type="tns:souscrireResponse"/>
+
+  <xs:element name="suspendreLigne" type="tns:suspendreLigne"/>
+
+  <xs:element name="suspendreLigneResponse" type="tns:suspendreLigneResponse"/>
+
+  <xs:element name="verifierTarifs" type="tns:verifierTarifs"/>
+
+  <xs:element name="verifierTarifsResponse" type="tns:verifierTarifsResponse"/>
+
+  <xs:complexType name="clientParNumero">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="clientParNumeroResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:clientInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="clientInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="adresse" type="xs:string"/>
+      <xs:element minOccurs="0" name="cin" type="xs:string"/>
+      <xs:element minOccurs="0" name="civilite" type="xs:string"/>
+      <xs:element minOccurs="0" name="codeBoutique" type="xs:string"/>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateCreation" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateNaissance" type="xs:string"/>
+      <xs:element minOccurs="0" name="email" type="xs:string"/>
+      <xs:element minOccurs="0" name="ice" type="xs:string"/>
+      <xs:element name="idClient" type="xs:int"/>
+      <xs:element minOccurs="0" name="nom" type="xs:string"/>
+      <xs:element minOccurs="0" name="prenom" type="xs:string"/>
+      <xs:element minOccurs="0" name="raisonSociale" type="xs:string"/>
+      <xs:element minOccurs="0" name="statut" type="xs:string"/>
+      <xs:element minOccurs="0" name="telephone" type="xs:string"/>
+      <xs:element minOccurs="0" name="type" type="xs:string"/>
+      <xs:element minOccurs="0" name="ville" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="changerOffre">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+      <xs:element minOccurs="0" name="nouvelleOffre" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateEffet" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="changerOffreResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="reponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="code" type="xs:string"/>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+      <xs:element minOccurs="0" name="reference" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="creerClient">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="client" type="tns:clientInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="creerClientResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listerAbonnements">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listerAbonnementsResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:abonnementInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="abonnementInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+      <xs:element minOccurs="0" name="codeOffre" type="xs:string"/>
+      <xs:element minOccurs="0" name="codePromo" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateDebut" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateFinEngagement" type="xs:string"/>
+      <xs:element minOccurs="0" name="iccid" type="xs:string"/>
+      <xs:element name="idAbonnement" type="xs:int"/>
+      <xs:element minOccurs="0" name="libelleOffre" type="xs:string"/>
+      <xs:element minOccurs="0" name="modePaiement" type="xs:string"/>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+      <xs:element minOccurs="0" name="prixMensuel" type="xs:string"/>
+      <xs:element minOccurs="0" name="statut" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="lancerFacturationMensuelle">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="mois" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="lancerFacturationMensuelleResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listerOffres">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="codeBoutique" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listerOffresResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:offreInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="offreInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="categorie" type="xs:string"/>
+      <xs:element minOccurs="0" name="code" type="xs:string"/>
+      <xs:element minOccurs="0" name="engagement" type="xs:string"/>
+      <xs:element minOccurs="0" name="libelle" type="xs:string"/>
+      <xs:element minOccurs="0" name="prix" type="xs:string"/>
+      <xs:element minOccurs="0" name="promo" type="xs:string"/>
+      <xs:element minOccurs="0" name="type" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="remplacerSim">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+      <xs:element minOccurs="0" name="nouvelIccid" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="remplacerSimResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="modifierCoordonnees">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+      <xs:element minOccurs="0" name="adresse" type="xs:string"/>
+      <xs:element minOccurs="0" name="ville" type="xs:string"/>
+      <xs:element minOccurs="0" name="telephone" type="xs:string"/>
+      <xs:element minOccurs="0" name="email" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="modifierCoordonneesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="demandePortabilite">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+      <xs:element minOccurs="0" name="operateur" type="xs:string"/>
+      <xs:element minOccurs="0" name="rio" type="xs:string"/>
+      <xs:element minOccurs="0" name="codeBoutique" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="demandePortabiliteResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="simulerFacture">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+      <xs:element minOccurs="0" name="mois" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="simulerFactureResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:factureInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="factureInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="dateEcheance" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateEmission" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="lignes" nillable="true" type="tns:ligneFactureInfo"/>
+      <xs:element minOccurs="0" name="mois" type="xs:string"/>
+      <xs:element minOccurs="0" name="montantHT" type="xs:string"/>
+      <xs:element minOccurs="0" name="montantTTC" type="xs:string"/>
+      <xs:element minOccurs="0" name="montantTVA" type="xs:string"/>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+      <xs:element minOccurs="0" name="numFacture" type="xs:string"/>
+      <xs:element minOccurs="0" name="remise" type="xs:string"/>
+      <xs:element minOccurs="0" name="statut" type="xs:string"/>
+      <xs:element minOccurs="0" name="timbre" type="xs:string"/>
+      <xs:element minOccurs="0" name="typeDoc" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ligneFactureInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="code" type="xs:string"/>
+      <xs:element minOccurs="0" name="libelle" type="xs:string"/>
+      <xs:element minOccurs="0" name="montant" type="xs:string"/>
+      <xs:element name="ordre" type="xs:int"/>
+      <xs:element minOccurs="0" name="prixUnitaire" type="xs:string"/>
+      <xs:element minOccurs="0" name="quantite" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="verifierTarifs">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="verifierTarifsResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consulterFacture">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numFacture" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consulterFactureResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:factureInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="estimerFacture">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="estimerFactureResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="rechercherClients">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="nom" type="xs:string"/>
+      <xs:element minOccurs="0" name="cin" type="xs:string"/>
+      <xs:element minOccurs="0" name="ville" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="rechercherClientsResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:clientInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consulterClient">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consulterClientResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:clientInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="devisChangementOffre">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+      <xs:element minOccurs="0" name="nouvelleOffre" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="devisChangementOffreResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="resilierAbonnement">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+      <xs:element minOccurs="0" name="dateResiliation" type="xs:string"/>
+      <xs:element minOccurs="0" name="motif" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="resilierAbonnementResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consommations">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+      <xs:element minOccurs="0" name="mois" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consommationsResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:consoInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consoInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="mois" type="xs:string"/>
+      <xs:element minOccurs="0" name="quantite" type="xs:string"/>
+      <xs:element minOccurs="0" name="type" type="xs:string"/>
+      <xs:element minOccurs="0" name="unite" type="xs:string"/>
+      <xs:element minOccurs="0" name="zone" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="reactiverLigne">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="reactiverLigneResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consulterAbonnement">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="consulterAbonnementResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:abonnementInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getVersion">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getVersionResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="suspendreLigne">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numContrat" type="xs:string"/>
+      <xs:element minOccurs="0" name="motif" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="suspendreLigneResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listerFactures">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="listerFacturesResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="return" type="tns:factureInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="enregistrerPaiement">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="numFacture" type="xs:string"/>
+      <xs:element minOccurs="0" name="montant" type="xs:string"/>
+      <xs:element minOccurs="0" name="mode" type="xs:string"/>
+      <xs:element minOccurs="0" name="codeBoutique" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="enregistrerPaiementResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="souscrire">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="codeClient" type="xs:string"/>
+      <xs:element minOccurs="0" name="codeOffre" type="xs:string"/>
+      <xs:element minOccurs="0" name="iccid" type="xs:string"/>
+      <xs:element minOccurs="0" name="msisdn" type="xs:string"/>
+      <xs:element minOccurs="0" name="modePaiement" type="xs:string"/>
+      <xs:element minOccurs="0" name="codePromo" type="xs:string"/>
+      <xs:element minOccurs="0" name="codeBoutique" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="souscrireResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="reactiverLigneResponse">
+    <wsdl:part element="tns:reactiverLigneResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="clientParNumero">
+    <wsdl:part element="tns:clientParNumero" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="creerClient">
+    <wsdl:part element="tns:creerClient" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="lancerFacturationMensuelle">
+    <wsdl:part element="tns:lancerFacturationMensuelle" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="estimerFactureResponse">
+    <wsdl:part element="tns:estimerFactureResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="enregistrerPaiementResponse">
+    <wsdl:part element="tns:enregistrerPaiementResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listerOffres">
+    <wsdl:part element="tns:listerOffres" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="rechercherClientsResponse">
+    <wsdl:part element="tns:rechercherClientsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="remplacerSim">
+    <wsdl:part element="tns:remplacerSim" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getVersionResponse">
+    <wsdl:part element="tns:getVersionResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="simulerFacture">
+    <wsdl:part element="tns:simulerFacture" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="verifierTarifs">
+    <wsdl:part element="tns:verifierTarifs" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="estimerFacture">
+    <wsdl:part element="tns:estimerFacture" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consommationsResponse">
+    <wsdl:part element="tns:consommationsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="resilierAbonnement">
+    <wsdl:part element="tns:resilierAbonnement" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listerFacturesResponse">
+    <wsdl:part element="tns:listerFacturesResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="remplacerSimResponse">
+    <wsdl:part element="tns:remplacerSimResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consulterClientResponse">
+    <wsdl:part element="tns:consulterClientResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consulterAbonnement">
+    <wsdl:part element="tns:consulterAbonnement" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getVersion">
+    <wsdl:part element="tns:getVersion" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="suspendreLigne">
+    <wsdl:part element="tns:suspendreLigne" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="souscrireResponse">
+    <wsdl:part element="tns:souscrireResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listerFactures">
+    <wsdl:part element="tns:listerFactures" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="demandePortabiliteResponse">
+    <wsdl:part element="tns:demandePortabiliteResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="verifierTarifsResponse">
+    <wsdl:part element="tns:verifierTarifsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consulterAbonnementResponse">
+    <wsdl:part element="tns:consulterAbonnementResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="changerOffreResponse">
+    <wsdl:part element="tns:changerOffreResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listerAbonnementsResponse">
+    <wsdl:part element="tns:listerAbonnementsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="changerOffre">
+    <wsdl:part element="tns:changerOffre" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="simulerFactureResponse">
+    <wsdl:part element="tns:simulerFactureResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listerAbonnements">
+    <wsdl:part element="tns:listerAbonnements" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="resilierAbonnementResponse">
+    <wsdl:part element="tns:resilierAbonnementResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="modifierCoordonneesResponse">
+    <wsdl:part element="tns:modifierCoordonneesResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="modifierCoordonnees">
+    <wsdl:part element="tns:modifierCoordonnees" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="demandePortabilite">
+    <wsdl:part element="tns:demandePortabilite" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consulterFacture">
+    <wsdl:part element="tns:consulterFacture" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="rechercherClients">
+    <wsdl:part element="tns:rechercherClients" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consulterClient">
+    <wsdl:part element="tns:consulterClient" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consulterFactureResponse">
+    <wsdl:part element="tns:consulterFactureResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="devisChangementOffre">
+    <wsdl:part element="tns:devisChangementOffre" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="consommations">
+    <wsdl:part element="tns:consommations" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="reactiverLigne">
+    <wsdl:part element="tns:reactiverLigne" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="creerClientResponse">
+    <wsdl:part element="tns:creerClientResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="clientParNumeroResponse">
+    <wsdl:part element="tns:clientParNumeroResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="listerOffresResponse">
+    <wsdl:part element="tns:listerOffresResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="lancerFacturationMensuelleResponse">
+    <wsdl:part element="tns:lancerFacturationMensuelleResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="devisChangementOffreResponse">
+    <wsdl:part element="tns:devisChangementOffreResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="suspendreLigneResponse">
+    <wsdl:part element="tns:suspendreLigneResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="enregistrerPaiement">
+    <wsdl:part element="tns:enregistrerPaiement" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="souscrire">
+    <wsdl:part element="tns:souscrire" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="AbonnementService">
+    <wsdl:operation name="clientParNumero">
+      <wsdl:input message="tns:clientParNumero" name="clientParNumero">
+    </wsdl:input>
+      <wsdl:output message="tns:clientParNumeroResponse" name="clientParNumeroResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="changerOffre">
+      <wsdl:input message="tns:changerOffre" name="changerOffre">
+    </wsdl:input>
+      <wsdl:output message="tns:changerOffreResponse" name="changerOffreResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creerClient">
+      <wsdl:input message="tns:creerClient" name="creerClient">
+    </wsdl:input>
+      <wsdl:output message="tns:creerClientResponse" name="creerClientResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listerAbonnements">
+      <wsdl:input message="tns:listerAbonnements" name="listerAbonnements">
+    </wsdl:input>
+      <wsdl:output message="tns:listerAbonnementsResponse" name="listerAbonnementsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lancerFacturationMensuelle">
+      <wsdl:input message="tns:lancerFacturationMensuelle" name="lancerFacturationMensuelle">
+    </wsdl:input>
+      <wsdl:output message="tns:lancerFacturationMensuelleResponse" name="lancerFacturationMensuelleResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listerOffres">
+      <wsdl:input message="tns:listerOffres" name="listerOffres">
+    </wsdl:input>
+      <wsdl:output message="tns:listerOffresResponse" name="listerOffresResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="remplacerSim">
+      <wsdl:input message="tns:remplacerSim" name="remplacerSim">
+    </wsdl:input>
+      <wsdl:output message="tns:remplacerSimResponse" name="remplacerSimResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifierCoordonnees">
+      <wsdl:input message="tns:modifierCoordonnees" name="modifierCoordonnees">
+    </wsdl:input>
+      <wsdl:output message="tns:modifierCoordonneesResponse" name="modifierCoordonneesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="demandePortabilite">
+      <wsdl:input message="tns:demandePortabilite" name="demandePortabilite">
+    </wsdl:input>
+      <wsdl:output message="tns:demandePortabiliteResponse" name="demandePortabiliteResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="simulerFacture">
+      <wsdl:input message="tns:simulerFacture" name="simulerFacture">
+    </wsdl:input>
+      <wsdl:output message="tns:simulerFactureResponse" name="simulerFactureResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="verifierTarifs">
+      <wsdl:input message="tns:verifierTarifs" name="verifierTarifs">
+    </wsdl:input>
+      <wsdl:output message="tns:verifierTarifsResponse" name="verifierTarifsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consulterFacture">
+      <wsdl:input message="tns:consulterFacture" name="consulterFacture">
+    </wsdl:input>
+      <wsdl:output message="tns:consulterFactureResponse" name="consulterFactureResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="estimerFacture">
+      <wsdl:input message="tns:estimerFacture" name="estimerFacture">
+    </wsdl:input>
+      <wsdl:output message="tns:estimerFactureResponse" name="estimerFactureResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="rechercherClients">
+      <wsdl:input message="tns:rechercherClients" name="rechercherClients">
+    </wsdl:input>
+      <wsdl:output message="tns:rechercherClientsResponse" name="rechercherClientsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consulterClient">
+      <wsdl:input message="tns:consulterClient" name="consulterClient">
+    </wsdl:input>
+      <wsdl:output message="tns:consulterClientResponse" name="consulterClientResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="devisChangementOffre">
+      <wsdl:input message="tns:devisChangementOffre" name="devisChangementOffre">
+    </wsdl:input>
+      <wsdl:output message="tns:devisChangementOffreResponse" name="devisChangementOffreResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="resilierAbonnement">
+      <wsdl:input message="tns:resilierAbonnement" name="resilierAbonnement">
+    </wsdl:input>
+      <wsdl:output message="tns:resilierAbonnementResponse" name="resilierAbonnementResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consommations">
+      <wsdl:input message="tns:consommations" name="consommations">
+    </wsdl:input>
+      <wsdl:output message="tns:consommationsResponse" name="consommationsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="reactiverLigne">
+      <wsdl:input message="tns:reactiverLigne" name="reactiverLigne">
+    </wsdl:input>
+      <wsdl:output message="tns:reactiverLigneResponse" name="reactiverLigneResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consulterAbonnement">
+      <wsdl:input message="tns:consulterAbonnement" name="consulterAbonnement">
+    </wsdl:input>
+      <wsdl:output message="tns:consulterAbonnementResponse" name="consulterAbonnementResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getVersion">
+      <wsdl:input message="tns:getVersion" name="getVersion">
+    </wsdl:input>
+      <wsdl:output message="tns:getVersionResponse" name="getVersionResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="suspendreLigne">
+      <wsdl:input message="tns:suspendreLigne" name="suspendreLigne">
+    </wsdl:input>
+      <wsdl:output message="tns:suspendreLigneResponse" name="suspendreLigneResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listerFactures">
+      <wsdl:input message="tns:listerFactures" name="listerFactures">
+    </wsdl:input>
+      <wsdl:output message="tns:listerFacturesResponse" name="listerFacturesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="enregistrerPaiement">
+      <wsdl:input message="tns:enregistrerPaiement" name="enregistrerPaiement">
+    </wsdl:input>
+      <wsdl:output message="tns:enregistrerPaiementResponse" name="enregistrerPaiementResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="souscrire">
+      <wsdl:input message="tns:souscrire" name="souscrire">
+    </wsdl:input>
+      <wsdl:output message="tns:souscrireResponse" name="souscrireResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AbonnementServiceSoapBinding" type="tns:AbonnementService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="clientParNumero">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="clientParNumero">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="clientParNumeroResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="changerOffre">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="changerOffre">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="changerOffreResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="creerClient">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="creerClient">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="creerClientResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listerAbonnements">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="listerAbonnements">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="listerAbonnementsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="lancerFacturationMensuelle">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="lancerFacturationMensuelle">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="lancerFacturationMensuelleResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listerOffres">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="listerOffres">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="listerOffresResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="remplacerSim">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="remplacerSim">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="remplacerSimResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="modifierCoordonnees">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="modifierCoordonnees">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="modifierCoordonneesResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="demandePortabilite">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="demandePortabilite">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="demandePortabiliteResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="simulerFacture">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="simulerFacture">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="simulerFactureResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="verifierTarifs">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="verifierTarifs">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="verifierTarifsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consulterFacture">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="consulterFacture">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consulterFactureResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="estimerFacture">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="estimerFacture">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="estimerFactureResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="rechercherClients">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="rechercherClients">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="rechercherClientsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consulterClient">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="consulterClient">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consulterClientResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="devisChangementOffre">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="devisChangementOffre">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="devisChangementOffreResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="resilierAbonnement">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="resilierAbonnement">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="resilierAbonnementResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consommations">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="consommations">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consommationsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="reactiverLigne">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="reactiverLigne">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="reactiverLigneResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="consulterAbonnement">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="consulterAbonnement">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="consulterAbonnementResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getVersion">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getVersion">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getVersionResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="suspendreLigne">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="suspendreLigne">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="suspendreLigneResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="listerFactures">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="listerFactures">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="listerFacturesResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="enregistrerPaiement">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="enregistrerPaiement">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="enregistrerPaiementResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="souscrire">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="souscrire">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="souscrireResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AbonnementService">
+    <wsdl:port binding="tns:AbonnementServiceSoapBinding" name="AbonnementServicePort">
+      <soap:address location="http://legacy:8080/abo/services/AbonnementService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
