@@ -1,0 +1,20 @@
+name: aboapp-recette
+
+services:
+  mysql:
+    restart: unless-stopped
+  rabbitmq:
+    restart: unless-stopped
+  operateur:
+    restart: unless-stopped
+  legacy:
+    restart: unless-stopped
+  portabilite:
+    restart: unless-stopped
+  keycloak:
+    restart: unless-stopped
+    command: start-dev --import-realm
+    ports: ["${KC_PORT}:8080"]
+  gateway:
+    restart: unless-stopped
+    ports: ["${GATEWAY_PORT}:8080"]

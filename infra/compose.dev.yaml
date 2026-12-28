@@ -1,0 +1,8 @@
+services:
+  keycloak:
+    command: start-dev --import-realm
+    ports: ["8180:8080"]
+  rabbitmq:
+    ports: ["15672:15672"]
+  gateway:
+    ports: ["8080:8080"]
