@@ -68,6 +68,14 @@ Avec le jeton de `conseiller-app`, `resilierAbonnement` doit répondre 403 ; ave
 Le script `infra/demo-soap.sh` déroule ces vérifications pas à pas (401, contenu du jeton, 200, 403, puis succès du back-office) :
 `cd infra && bash demo-soap.sh` (ou `GATEWAY=http://localhost:8090 bash demo-soap.sh` si la passerelle est sur un autre port).
 
+## Contournement par chemin encodé (corrigé)
+
+Un test avec le jeton du conseiller a montré que `/%61bo/services/AbonnementService` (où `%61` est la lettre « a »)
+atteignait le legacy sans contrôle de droit : la route et `SecurityConfig` lisent le chemin décodé, alors que le filtre
+lisait le chemin brut et ne le reconnaissait pas. Le filtre lit maintenant les segments décodés, comme la route. Le test
+`cheminEncodeNeContournePasLeControleDesDroits` empêche le retour de ce défaut. Les chemins avec `//`, `/./`, `/../`,
+`;` ou `%2f` sont refusés en 400 avant d'atteindre les règles.
+
 ## Limites connues
 
 - Le contrôle porte sur l'opération, pas sur la donnée : un jeton `client` autorisé à `consulterAbonnement` peut demander n'importe quel abonnement. Le lier à son propriétaire demanderait de lire les paramètres de chaque opération.
