@@ -18,6 +18,7 @@ import org.springframework.test.web.reactive.server.WebTestClient;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
@@ -133,6 +134,16 @@ class SoapSecuriteTest {
         abonnement("souscrire", jeton("SCOPE_abo.read", "ROLE_conseiller"))
                 .expectStatus().isForbidden()
                 .expectBody(String.class).value(c -> assertThat(c).contains("soap:Fault", "abo.write"));
+        assertThat(APPELS).hasValue(0);
+    }
+
+    @Test
+    void cheminEncodeNeContournePasLeControleDesDroits() {
+        // %61 = « a » : la route et SecurityConfig lisent /abo/services, le filtre doit lire la même chose
+        web.mutateWith(jeton("SCOPE_abo.read", "ROLE_conseiller")).post()
+                .uri(URI.create("/%61bo/services/AbonnementService"))
+                .contentType(MediaType.TEXT_XML).bodyValue(enveloppe("resilierAbonnement"))
+                .exchange().expectStatus().isForbidden();
         assertThat(APPELS).hasValue(0);
     }
 

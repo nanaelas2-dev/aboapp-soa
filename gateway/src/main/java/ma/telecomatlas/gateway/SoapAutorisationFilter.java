@@ -9,6 +9,7 @@ import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.core.io.buffer.DataBufferLimitException;
 import org.springframework.core.io.buffer.DataBufferUtils;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.server.PathContainer;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.http.server.reactive.ServerHttpRequestDecorator;
@@ -69,7 +70,7 @@ public class SoapAutorisationFilter implements GlobalFilter, Ordered {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        String chemin = exchange.getRequest().getPath().pathWithinApplication().value();
+        String chemin = cheminDecode(exchange.getRequest());
         if (!chemin.startsWith(PREFIXE)) {
             return chain.filter(exchange);
         }
@@ -97,6 +98,18 @@ public class SoapAutorisationFilter implements GlobalFilter, Ordered {
                             return chain.filter(exchange.mutate().request(identique(exchange, octets)).build());
                         }))
                 .onErrorResume(Refus.class, r -> refuser(exchange, r));
+    }
+
+    /**
+     * Chemin tel que la route (/abo/**) et SecurityConfig le lisent : segments décodés (%61bo = abo).
+     * Lire le chemin brut laissait passer /%61bo/services/... sans aucun contrôle de droit.
+     */
+    static String cheminDecode(ServerHttpRequest requete) {
+        StringBuilder chemin = new StringBuilder();
+        for (PathContainer.Element element : requete.getPath().pathWithinApplication().elements()) {
+            chemin.append(element instanceof PathContainer.PathSegment segment ? segment.valueToMatch() : element.value());
+        }
+        return chemin.toString();
     }
 
     private static void verifier(String service, byte[] octets, Authentication auth) {
